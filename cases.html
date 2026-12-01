@@ -21,7 +21,7 @@
 <div class="disc"><h4>Discuss</h4><ol><li>Is RMSE on star ratings the right measure of a good recommendation?</li><li>Why might a company refuse a more accurate model?</li></ol></div>
 </div>
 <p class="src">Source: Netflix Technology Blog, &#x27;Netflix Recommendations: Beyond the 5 stars (Part 1)&#x27;, April 2012; Bennett &amp; Lanning, KDD Cup 2007</p>
-<div class="actions tight"><a class="btn small primary" href="module-1.html#l1-case">Present this case</a></div>
+<div class="actions tight"><a class="btn small primary" href="module-1.html#l1-case">Present this case</a><a class="btn small" href="algorithm-demos.html#case-1.1">Step-by-step algorithm demo</a></div>
 <details class="act"><summary><span class="pill gold">Pairs · 12 min</span> Activity: ML or not ML? Give T, P and E</summary>
 <div class="act-body"><div><h4>Task</h4><ul><li>For each problem, decide <b>ML or rules?</b> If ML, give T, P and E.</li><li><b>1.</b> Calculate a student&#x27;s CGPA from grades</li><li><b>2.</b> Predict tomorrow&#x27;s canteen footfall</li><li><b>3.</b> Flag fake reviews on a shopping site</li><li><b>4.</b> Convert Celsius to Fahrenheit</li><li><b>5.</b> Group 10,000 customers by buying habits</li><li><b>6.</b> Teach a robot dog to walk</li></ul></div>
 <div><h4>Answers</h4><ul><li>1 rules (known formula)</li><li>2 ML: T predict count, P error, E past days</li><li>3 ML: T classify, P precision/recall, E labelled reviews</li><li>4 rules</li><li>5 ML (unsupervised), no labels</li><li>6 ML (reinforcement learning)</li></ul></div></div>
@@ -36,7 +36,7 @@
 <div class="disc"><h4>Discuss</h4><ol><li>Which paradigm would you use if you had no expert games at all?</li><li>What is the &#x27;reward&#x27; in Go, and why is it hard to learn from?</li></ol></div>
 </div>
 <p class="src">Source: Silver et al., &#x27;Mastering the game of Go with deep neural networks and tree search&#x27;, Nature 529, 2016</p>
-<div class="actions tight"><a class="btn small primary" href="module-1.html#l2-case">Present this case</a></div>
+<div class="actions tight"><a class="btn small primary" href="module-1.html#l2-case">Present this case</a><a class="btn small" href="algorithm-demos.html#case-1.2">Step-by-step algorithm demo</a></div>
 <details class="act"><summary><span class="pill gold">Groups of 3 · 15 min</span> Activity: Design the representation</summary>
 <div class="act-body"><div><h4>Task</h4><ul><li>Choose one problem. Write: <b>paradigm</b>, what one <b>row</b> is, <b>5 features</b> (with type and encoding), the <b>target</b>.</li><li><b>A.</b> Predict if a credit card transaction is fraud</li><li><b>B.</b> Recommend elective courses to students</li><li><b>C.</b> Detect potholes from dashcam photos</li><li><b>D.</b> Group news articles into topics</li><li>Then: what <b>inductive bias</b> would a straight-line model add?</li></ul></div>
 <div><h4>Hints</h4><ul><li>A supervised classification; amount, hour, merchant type (one-hot), distance from home, card present?</li><li>B could be supervised (rating) or unsupervised (similar students)</li><li>C images to pixels or embeddings</li><li>D unsupervised; TF-IDF vectors</li><li>Linear bias: effects add up and do not interact</li></ul></div></div>
@@ -51,7 +51,7 @@
 <div class="disc"><h4>Discuss</h4><ol><li>How would a held-out test season have helped?</li><li>Name one data source in your city that might drift in the same way.</li></ol></div>
 </div>
 <p class="src">Source: Lazer, Kennedy, King &amp; Vespignani, &#x27;The Parable of Google Flu: Traps in Big Data Analysis&#x27;, Science 343, 2014</p>
-<div class="actions tight"><a class="btn small primary" href="module-1.html#l3-case">Present this case</a></div>
+<div class="actions tight"><a class="btn small primary" href="module-1.html#l3-case">Present this case</a><a class="btn small" href="algorithm-demos.html#case-1.3">Step-by-step algorithm demo</a></div>
 <details class="act"><summary><span class="pill gold">Individual then pairs · 15 min</span> Activity: Split, scale, spot the leak</summary>
 <div class="act-body"><div><h4>Task</h4><ul><li><b>1.</b> Ages in training: 20, 30, 40, 50, 60. Standardise 45 (std = 14.1).</li><li><b>2.</b> Min-max scale income 35,000 with training min 10,000 and max 110,000.</li><li><b>3.</b> A test house has income 150,000. What is its min-max value? Is that a problem?</li><li><b>4.</b> Spot the leak: a team scales all 1,000 rows, then splits 800/200.</li><li><b>5.</b> Spot the leak: predicting loan default with &#x27;number of missed payments in the next 6 months&#x27;.</li></ul></div>
 <div><h4>Answers</h4><ul><li>1 z = (45 - 40) / 14.1 = 0.35</li><li>2 (35k - 10k) / 100k = 0.25</li><li>3 1.4: outside [0, 1]; fine for most models but watch for it</li><li>4 test data influenced the scaler: fit on the 800 only</li><li>5 uses the future: not available at prediction time</li></ul></div></div>
@@ -66,7 +66,7 @@
 <div class="disc"><h4>Discuss</h4><ol><li>Write the problem as input X, output y and loss. What changes from a website estimate to a buying decision?</li><li>Would you trust a regression model with your company&#x27;s money? What safeguard would you add?</li></ol></div>
 </div>
 <p class="src">Source: Zillow Group Q3 2021 shareholder letter, 2 November 2021; wide press coverage (e.g. WSJ, Bloomberg)</p>
-<div class="actions tight"><a class="btn small primary" href="module-2.html#l1-case">Present this case</a></div>
+<div class="actions tight"><a class="btn small primary" href="module-2.html#l1-case">Present this case</a><a class="btn small" href="algorithm-demos.html#case-2.1">Step-by-step algorithm demo</a></div>
 <details class="act"><summary><span class="pill gold">Groups of 3 · 15 min</span> Activity: Formulate it properly</summary>
 <div class="act-body"><div><h4>Task</h4><ul><li>Pick <b>one</b> goal and fill in the five questions: decision, target y, inputs X, metric, baseline.</li><li><b>A.</b> &#x27;Use AI to reduce road accidents in our city&#x27;</li><li><b>B.</b> &#x27;Predict which students need extra classes&#x27;</li><li><b>C.</b> &#x27;Estimate crop yield for farmers&#x27;</li><li>Then: name one <b>input you must not use</b> because it leaks the future.</li></ul></div>
 <div><h4>Check your answer</h4><ul><li>Is y measurable and dated?</li><li>Is every input available at prediction time?</li><li>Does the metric match the cost of mistakes?</li><li>Is your baseline something a non-ML person would do?</li></ul></div></div>
@@ -81,7 +81,7 @@
 <div class="disc"><h4>Discuss</h4><ol><li>Why does a slope below 1 appear whenever the correlation is less than perfect?</li><li>Give an example of regression to the mean from exams or cricket.</li></ol></div>
 </div>
 <p class="src">Source: Galton, &#x27;Regression towards mediocrity in hereditary stature&#x27;, Journal of the Anthropological Institute 15, 1886</p>
-<div class="actions tight"><a class="btn small primary" href="module-2.html#l2-case">Present this case</a></div>
+<div class="actions tight"><a class="btn small primary" href="module-2.html#l2-case">Present this case</a><a class="btn small" href="algorithm-demos.html#case-2.2">Step-by-step algorithm demo</a></div>
 <details class="act"><summary><span class="pill gold">Individual · 15 min</span> Activity: Fit a line by hand</summary>
 <div class="act-body"><div><h4>Task</h4><ul><li>Data (study hours x, marks y): (1, 40), (2, 50), (3, 55), (4, 65), (5, 70).</li><li><b>1.</b> Compute x̄ and ȳ.</li><li><b>2.</b> Compute the slope w and intercept b with the least-squares formulas.</li><li><b>3.</b> Predict marks for 6 hours.</li><li><b>4.</b> Compute the residual for x = 3.</li><li><b>5.</b> One gradient step: if ∂Loss/∂w = −4 and η = 0.1, what is the new w if w was 6?</li></ul></div>
 <div><h4>Answers</h4><ul><li>x̄ = 3, ȳ = 56</li><li>Σ(x−x̄)(y−ȳ) = 75, Σ(x−x̄)² = 10</li><li>w = 7.5, b = 56 − 22.5 = 33.5</li><li>6 hours: 33.5 + 45 = 78.5</li><li>x = 3: ŷ = 56, e = 55 − 56 = −1</li><li>w = 6 − 0.1(−4) = 6.4</li></ul></div></div>
@@ -96,7 +96,7 @@
 <div class="disc"><h4>Discuss</h4><ol><li>Should a price model ever use a feature about residents&#x27; race? What about something that correlates with it, like postcode?</li><li>Who should check a dataset&#x27;s features before it is used in teaching?</li></ol></div>
 </div>
 <p class="src">Source: scikit-learn 1.2 release notes and the deprecation note for load_boston; Harrison &amp; Rubinfeld, J. Environmental Economics and Management, 1978</p>
-<div class="actions tight"><a class="btn small primary" href="module-2.html#l3-case">Present this case</a></div>
+<div class="actions tight"><a class="btn small primary" href="module-2.html#l3-case">Present this case</a><a class="btn small" href="algorithm-demos.html#case-2.3">Step-by-step algorithm demo</a></div>
 <details class="act"><summary><span class="pill gold">Pairs · 15 min</span> Activity: Interpret a price model</summary>
 <div class="act-body"><div><h4>Task</h4><ul><li>A flat-price model for Noida (standardised features) gives:</li><li class="code-li"><code class="ln-code">area: +9.1  metro_km: −3.4  age: −1.2</code><br><code class="ln-code">floor: +0.4  parking: +2.0  bedrooms: −0.8</code></li><li>(lakh ₹ per 1 standard deviation)</li><li><b>1.</b> Which feature matters most?</li><li><b>2.</b> Why might bedrooms be negative when bigger flats cost more?</li><li><b>3.</b> A builder says: &#x27;add a bedroom and the price falls&#x27;. Reply.</li><li><b>4.</b> Suggest one engineered feature.</li></ul></div>
 <div><h4>Answers</h4><ul><li>1 area (largest |w| after scaling)</li><li>2 collinear with area: for a fixed area, more bedrooms means smaller rooms</li><li>3 coefficients show association holding area fixed, not cause</li><li>4 price per sq ft in the sector; distance to expressway; floor/total floors</li></ul></div></div>
@@ -111,7 +111,7 @@
 <div class="disc"><h4>Discuss</h4><ol><li>Why does a model trained on one hospital&#x27;s data often fail at another?</li><li>Which would you trust more: 99% accuracy on 100 patients, or 85% on 10,000 from five hospitals?</li></ol></div>
 </div>
 <p class="src">Source: Wynants et al., &#x27;Prediction models for diagnosis and prognosis of covid-19&#x27;, BMJ 369, 2020; Roberts et al., Nature Machine Intelligence 3, 2021</p>
-<div class="actions tight"><a class="btn small primary" href="module-2.html#l4-case">Present this case</a></div>
+<div class="actions tight"><a class="btn small primary" href="module-2.html#l4-case">Present this case</a><a class="btn small" href="algorithm-demos.html#case-2.4">Step-by-step algorithm demo</a></div>
 <details class="act"><summary><span class="pill gold">Pairs · 15 min</span> Activity: Diagnose the model</summary>
 <div class="act-body"><div><h4>Task</h4><ul><li>For each result, say <b>underfit, overfit or good</b>, and give <b>one fix</b>:</li><li><b>1.</b> Train RMSE 2.1, validation RMSE 2.3, baseline 2.4</li><li><b>2.</b> Train accuracy 100%, validation 71%</li><li><b>3.</b> Train R² 0.91, validation R² 0.89</li><li><b>4.</b> Tree depth 20 on 300 rows</li><li><b>5.</b> Lasso sets 40 of 50 weights to zero and validation error falls</li><li><b>6.</b> Adding more data makes training error rise but validation error fall</li></ul></div>
 <div><h4>Answers</h4><ul><li>1 underfit: barely beats baseline; add features or flexibility</li><li>2 overfit: regularise, prune, more data</li><li>3 good</li><li>4 likely overfit: limit depth</li><li>5 good: many features were noise</li><li>6 normal: the gap is closing, model was overfitting</li></ul></div></div>
@@ -126,7 +126,7 @@
 <div class="disc"><h4>Discuss</h4><ol><li>Why is a probability more useful to a doctor than a yes/no answer?</li><li>The study population was mostly white Americans. What could go wrong using it in India?</li></ol></div>
 </div>
 <p class="src">Source: Wilson et al., &#x27;Prediction of coronary heart disease using risk factor categories&#x27;, Circulation 97, 1998; framinghamheartstudy.org</p>
-<div class="actions tight"><a class="btn small primary" href="module-2.html#l5-case">Present this case</a></div>
+<div class="actions tight"><a class="btn small primary" href="module-2.html#l5-case">Present this case</a><a class="btn small" href="algorithm-demos.html#case-2.5">Step-by-step algorithm demo</a></div>
 <details class="act"><summary><span class="pill gold">Pairs · 12 min</span> Activity: Compute it by hand</summary>
 <div class="act-body"><div><h4>Task</h4><ul><li>A COVID test on 200 people gives: TP = 30, FN = 10, FP = 20, TN = 140.</li><li><b>1.</b> Accuracy, precision, recall, F1.</li><li><b>2.</b> A model has w = 0.8, b = −2 on one feature x. Find P(y = 1) at x = 5.</li><li><b>3.</b> At what x is P = 0.5?</li><li><b>4.</b> Would you raise or lower the threshold for a cancer screen? Why?</li></ul></div>
 <div><h4>Answers</h4><ul><li>1 accuracy 170/200 = 0.85; precision 30/50 = 0.60; recall 30/40 = 0.75; F1 = 0.67</li><li>2 z = 4 − 2 = 2, σ(2) ≈ 0.88</li><li>3 z = 0 means x = 2.5</li><li>4 lower it: catch more cancers (higher recall), accept more false alarms</li></ul></div></div>
@@ -141,7 +141,7 @@
 <div class="disc"><h4>Discuss</h4><ol><li>If two models are equally accurate, which should a court use, and why?</li><li>Write the rule &#x27;IF age 18-20 AND sex male THEN predict arrest&#x27; in tree form. What is wrong with using sex?</li></ol></div>
 </div>
 <p class="src">Source: Angwin et al., &#x27;Machine Bias&#x27;, ProPublica, 2016; Rudin, &#x27;Stop explaining black box machine learning models for high stakes decisions&#x27;, Nature Machine Intelligence 1, 2019</p>
-<div class="actions tight"><a class="btn small primary" href="module-2.html#l6-case">Present this case</a></div>
+<div class="actions tight"><a class="btn small primary" href="module-2.html#l6-case">Present this case</a><a class="btn small" href="algorithm-demos.html#case-2.6">Step-by-step algorithm demo</a></div>
 <details class="act"><summary><span class="pill gold">Individual then pairs · 15 min</span> Activity: Build a tree by hand</summary>
 <div class="act-body"><div><h4>Task</h4><ul><li>Ten loan applicants: 5 repaid, 5 defaulted.</li><li><b>Split A (salaried?)</b>: Yes: 4 repaid, 1 default · No: 1 repaid, 4 default</li><li><b>Split B (age &gt; 30?)</b>: Yes: 3 repaid, 2 default · No: 2 repaid, 3 default</li><li><b>1.</b> Entropy of the parent node.</li><li><b>2.</b> Information gain of A and of B. Which is the root?</li><li><b>3.</b> Gini of the &#x27;Salaried = Yes&#x27; child.</li><li><b>4.</b> Write the resulting rule set.</li></ul></div>
 <div><h4>Answers</h4><ul><li>1 H = 1.0 bit</li><li>2 A: children H = 0.722 each, gain = 0.278</li><li>B: children H = 0.971 each, gain = 0.029</li><li>Root = salaried (A)</li><li>3 Gini = 1 − (0.8² + 0.2²) = 0.32</li><li>4 IF salaried THEN repay ELSE default</li></ul></div></div>
@@ -156,7 +156,7 @@
 <div class="disc"><h4>Discuss</h4><ol><li>Why compare items rather than customers when there are far more customers?</li><li>What is &#x27;k&#x27; in this system, and how would you choose it?</li></ol></div>
 </div>
 <p class="src">Source: Linden, Smith &amp; York, &#x27;Amazon.com Recommendations: Item-to-Item Collaborative Filtering&#x27;, IEEE Internet Computing 7(1), 2003</p>
-<div class="actions tight"><a class="btn small primary" href="module-3.html#l1-case">Present this case</a></div>
+<div class="actions tight"><a class="btn small primary" href="module-3.html#l1-case">Present this case</a><a class="btn small" href="algorithm-demos.html#case-3.1">Step-by-step algorithm demo</a></div>
 <details class="act"><summary><span class="pill gold">Individual · 15 min</span> Activity: Run k-NN by hand</summary>
 <div class="act-body"><div><h4>Task</h4><ul><li>Training points (height cm, weight kg, size): A (158, 58, M), B (160, 59, M), C (163, 61, M), D (165, 64, L), E (168, 66, L), F (170, 68, L).</li><li>New customer q = (161, 61).</li><li><b>1.</b> Euclidean distance from q to every point.</li><li><b>2.</b> Predict size with k = 1 and with k = 3.</li><li><b>3.</b> Manhattan distance from q to D.</li><li><b>4.</b> Why is no scaling needed here, but needed if weight were in grams?</li></ul></div>
 <div><h4>Answers</h4><ul><li>A 4.24, B 2.24, C 2.00, D 5.00, E 8.60, F 11.40</li><li>k = 1: C, so M</li><li>k = 3: C, B, A, so M</li><li>Manhattan to D: 4 + 3 = 7</li><li>cm and kg have similar ranges; grams would swamp height</li></ul></div></div>
@@ -171,7 +171,7 @@
 <div class="disc"><h4>Discuss</h4><ol><li>Why might two images of the same digit be far apart in pixel space?</li><li>Our lab digits are 8 x 8 (64 features). Would k-NN suffer more or less than on 28 x 28?</li></ol></div>
 </div>
 <p class="src">Source: LeCun, Bottou, Bengio &amp; Haffner, Proc. IEEE 86(11), 1998; results table on the MNIST database page (yann.lecun.com/exdb/mnist)</p>
-<div class="actions tight"><a class="btn small primary" href="module-3.html#l2-case">Present this case</a></div>
+<div class="actions tight"><a class="btn small primary" href="module-3.html#l2-case">Present this case</a><a class="btn small" href="algorithm-demos.html#case-3.2">Step-by-step algorithm demo</a></div>
 <details class="act"><summary><span class="pill gold">Pairs · 12 min</span> Activity: Scale it, then decide</summary>
 <div class="act-body"><div><h4>Task</h4><ul><li>Two features: age (20 to 60) and annual income (2 to 20 lakh, in rupees: 200,000 to 2,000,000).</li><li>q = (30, 600,000); P = (31, 900,000); R = (55, 610,000).</li><li><b>1.</b> Unscaled Euclidean: which is closer to q, P or R?</li><li><b>2.</b> Min-max scale both features, then recompute. Which is closer now?</li><li><b>3.</b> Which answer makes more sense for predicting a person&#x27;s phone plan?</li><li><b>4.</b> Name two features you would drop before using k-NN on 100 features.</li></ul></div>
 <div><h4>Answers</h4><ul><li>1 R (10,000 vs 300,000 away): income dominates</li><li>2 q (0.25, 0.222), P (0.275, 0.389), R (0.875, 0.228)</li><li>q-P 0.169, q-R 0.625: P is closer</li><li>3 scaled: age matters for phone plans</li><li>4 IDs, near-constant columns, duplicates</li></ul></div></div>
@@ -186,7 +186,7 @@
 <div class="disc"><h4>Discuss</h4><ol><li>Why does a wide margin help when there are thousands of features?</li><li>Text has many features but only a few matter. Which part of an SVM handles that?</li></ol></div>
 </div>
 <p class="src">Source: Joachims, &#x27;Text Categorization with Support Vector Machines: Learning with Many Relevant Features&#x27;, ECML 1998</p>
-<div class="actions tight"><a class="btn small primary" href="module-3.html#l3-case">Present this case</a></div>
+<div class="actions tight"><a class="btn small primary" href="module-3.html#l3-case">Present this case</a><a class="btn small" href="algorithm-demos.html#case-3.3">Step-by-step algorithm demo</a></div>
 <details class="act"><summary><span class="pill gold">Pairs · 15 min</span> Activity: Margins by hand</summary>
 <div class="act-body"><div><h4>Task</h4><ul><li>Points: class +1 at (3, 3), (4, 4), (4, 2); class −1 at (1, 1), (0, 2), (1, 0).</li><li><b>1.</b> Sketch them. Which points are likely support vectors?</li><li><b>2.</b> A candidate boundary is x₁ + x₂ = 4, i.e. w = (1, 1), b = −4. Compute w·x + b for each point. Does it separate the classes?</li><li><b>3.</b> Rescale to w = (0.5, 0.5), b = −2. Which points have yᵢ(w·xᵢ + b) = 1?</li><li><b>4.</b> What is the margin width 2/‖w‖?</li></ul></div>
 <div><h4>Answers</h4><ul><li>1 (3, 3), (4, 2) and (1, 1), (0, 2) are nearest the gap</li><li>2 values: 2, 4, 2 and −2, −2, −3: yes, all on the correct side</li><li>3 (3, 3), (4, 2), (1, 1), (0, 2) give exactly 1</li><li>4 ‖w‖ = 0.707, width = 2.83</li></ul></div></div>
@@ -201,7 +201,7 @@
 <div class="disc"><h4>Discuss</h4><ol><li>Why is overfitting a danger with 7,000 genes and 70 patients?</li><li>Why might the support vectors include mislabelled samples?</li></ol></div>
 </div>
 <p class="src">Source: Furey et al., &#x27;Support vector machine classification and validation of cancer tissue samples using microarray expression data&#x27;, Bioinformatics 16(10), 2000</p>
-<div class="actions tight"><a class="btn small primary" href="module-3.html#l4-case">Present this case</a></div>
+<div class="actions tight"><a class="btn small primary" href="module-3.html#l4-case">Present this case</a><a class="btn small" href="algorithm-demos.html#case-3.4">Step-by-step algorithm demo</a></div>
 <details class="act"><summary><span class="pill gold">Groups of 3 · 15 min</span> Activity: Pick the classifier</summary>
 <div class="act-body"><div><h4>Task</h4><ul><li>Choose <b>k-NN, linear SVM or RBF SVM</b> and give one reason and one setting to tune:</li><li><b>1.</b> 50,000 news articles, 100,000 word features</li><li><b>2.</b> 300 patients, 12 lab values, curved boundary suspected</li><li><b>3.</b> A recommendation system that adds new users every minute</li><li><b>4.</b> Fingerprint images on a phone with little memory</li><li><b>5.</b> Prove: for x = (1, 2), z = (3, 1), (x·z)² equals φ(x)·φ(z) with φ = (x₁², √2x₁x₂, x₂²).</li></ul></div>
 <div><h4>Answers</h4><ul><li>1 linear SVM: sparse, separable; tune C</li><li>2 RBF SVM: small n, non-linear; tune C, gamma</li><li>3 k-NN: new data needs no retraining; tune k</li><li>4 SVM: stores only support vectors</li><li>5 x·z = 5, squared 25; φ(x) = (1, 2.83, 4), φ(z) = (9, 4.24, 1): 9 + 12 + 4 = 25</li></ul></div></div>
@@ -216,7 +216,7 @@
 <div class="disc"><h4>Discuss</h4><ol><li>What were the &#x27;features&#x27; of each data point on Snow&#x27;s map?</li><li>Name a modern dataset where finding clusters could save lives.</li></ol></div>
 </div>
 <p class="src">Source: Snow, &#x27;On the Mode of Communication of Cholera&#x27;, 2nd ed., 1855; Johnson, The Ghost Map, 2006</p>
-<div class="actions tight"><a class="btn small primary" href="module-4.html#l1-case">Present this case</a></div>
+<div class="actions tight"><a class="btn small primary" href="module-4.html#l1-case">Present this case</a><a class="btn small" href="algorithm-demos.html#case-4.1">Step-by-step algorithm demo</a></div>
 <details class="act"><summary><span class="pill gold">Pairs · 15 min</span> Activity: Choose the measure</summary>
 <div class="act-body"><div><h4>Task</h4><ul><li><b>1.</b> Jaccard similarity of baskets {milk, bread, eggs, tea} and {milk, tea, sugar}.</li><li><b>2.</b> Cosine similarity of word-count vectors (2, 0, 1) and (4, 0, 2). What does it tell you?</li><li><b>3.</b> Euclidean distance between the same two vectors. Why is it large?</li><li><b>4.</b> Simple matching for students (CSE, Noida, hostel, A+) and (CSE, Delhi, hostel, B).</li><li><b>5.</b> Suggest a measure for clustering songs by listening patterns.</li></ul></div>
 <div><h4>Answers</h4><ul><li>1 intersection 2, union 5: 0.4</li><li>2 vectors point the same way: cosine 1.0, same topic</li><li>3 √(4 + 0 + 1) = 2.24: one document is just longer</li><li>4 2 of 4 attributes match: 0.5</li><li>5 cosine on play-count vectors (taste, not volume)</li></ul></div></div>
@@ -231,7 +231,7 @@
 <div class="disc"><h4>Discuss</h4><ol><li>Why is comparing a query with every one of a billion vectors too slow?</li><li>What is lost when we search only the nearest few clusters?</li></ol></div>
 </div>
 <p class="src">Source: Johnson, Douze &amp; Jégou, &#x27;Billion-scale similarity search with GPUs&#x27;, IEEE Trans. Big Data, 2019; github.com/facebookresearch/faiss (MIT licence)</p>
-<div class="actions tight"><a class="btn small primary" href="module-4.html#l2-case">Present this case</a></div>
+<div class="actions tight"><a class="btn small primary" href="module-4.html#l2-case">Present this case</a><a class="btn small" href="algorithm-demos.html#case-4.2">Step-by-step algorithm demo</a></div>
 <details class="act"><summary><span class="pill gold">Individual · 15 min</span> Activity: One round of k-means by hand</summary>
 <div class="act-body"><div><h4>Task</h4><ul><li>Points (1-D marks): 2, 4, 5, 10, 12, 13, 25.</li><li>Start with k = 2, centroids <b>c1 = 2</b>, <b>c2 = 13</b>.</li><li><b>1.</b> Assign each point to the nearest centroid.</li><li><b>2.</b> Update the centroids.</li><li><b>3.</b> Repeat until nothing changes. Final clusters?</li><li><b>4.</b> Compute the SSE of the final clustering.</li><li><b>5.</b> How would the outlier 25 affect the result if k = 3?</li></ul></div>
 <div><h4>Answers</h4><ul><li>1 {2, 4, 5} and {10, 12, 13, 25}</li><li>2 c1 = 3.67, c2 = 15</li><li>3 10 is nearer 3.67? |10 − 3.67| = 6.33 &gt; 5: stays. Stable.</li><li>4 SSE = 2.78 + 0.11 + 1.78 + 25 + 9 + 4 + 100 = 142.7</li><li>5 it may get its own cluster: {25}</li></ul></div></div>
@@ -246,7 +246,7 @@
 <div class="disc"><h4>Discuss</h4><ol><li>Why use correlation rather than Euclidean distance for gene activity?</li><li>Where would you cut this dendrogram, and who should decide?</li></ol></div>
 </div>
 <p class="src">Source: Eisen et al., &#x27;Cluster analysis and display of genome-wide expression patterns&#x27;, PNAS 95(25), 1998</p>
-<div class="actions tight"><a class="btn small primary" href="module-4.html#l3-case">Present this case</a></div>
+<div class="actions tight"><a class="btn small primary" href="module-4.html#l3-case">Present this case</a><a class="btn small" href="algorithm-demos.html#case-4.3">Step-by-step algorithm demo</a></div>
 <details class="act"><summary><span class="pill gold">Groups of 3 · 15 min</span> Activity: Build a dendrogram by hand</summary>
 <div class="act-body"><div><h4>Task</h4><ul><li>Distance matrix for 5 shops A to E:</li><li class="code-li"><code class="ln-code">A   B   C   D   E</code><br><code class="ln-code">A    0   2   6  10   9</code><br><code class="ln-code">B    2   0   5   9   8</code><br><code class="ln-code">C    6   5   0   4   5</code><br><code class="ln-code">D   10   9   4   0   3</code><br><code class="ln-code">E    9   8   5   3   0</code></li><li><b>1.</b> Run <b>single linkage</b>: list the merges and heights.</li><li><b>2.</b> Draw the dendrogram. Cut it into 2 clusters.</li><li><b>3.</b> Would complete linkage change the first merge?</li></ul></div>
 <div><h4>Answers</h4><ul><li>1 merge A,B at 2</li><li>then D,E at 3</li><li>then C with DE at 4 (C-D = 4)</li><li>then AB with CDE at 5 (B-C = 5)</li><li>2 two clusters: {A, B} and {C, D, E}</li><li>3 no: the first merge is always the closest pair</li></ul></div></div>
@@ -261,7 +261,7 @@
 <div class="disc"><h4>Discuss</h4><ol><li>Why is a probability score better than a hard yes/no for a bank&#x27;s voice login?</li><li>What could fool a voice model today that did not exist in 2000?</li></ol></div>
 </div>
 <p class="src">Source: Reynolds, Quatieri &amp; Dunn, &#x27;Speaker Verification Using Adapted Gaussian Mixture Models&#x27;, Digital Signal Processing 10, 2000</p>
-<div class="actions tight"><a class="btn small primary" href="module-4.html#l4-case">Present this case</a></div>
+<div class="actions tight"><a class="btn small primary" href="module-4.html#l4-case">Present this case</a><a class="btn small" href="algorithm-demos.html#case-4.4">Step-by-step algorithm demo</a></div>
 <details class="act"><summary><span class="pill gold">Pairs · 12 min</span> Activity: E-step by hand</summary>
 <div class="act-body"><div><h4>Task</h4><ul><li>Two 1-D components with equal weights 0.5 and std 1: <b>μ₁ = 0</b>, <b>μ₂ = 4</b>.</li><li>Point x = 1.5.</li><li><b>1.</b> Compute the (unnormalised) Gaussian value exp(−(x − μ)²/2) for each component.</li><li><b>2.</b> Compute the responsibilities r₁ and r₂.</li><li><b>3.</b> Would k-means assign x to cluster 1? Is the GMM more informative?</li><li><b>4.</b> Repeat for x = 2. What do you notice?</li></ul></div>
 <div><h4>Answers</h4><ul><li>1 exp(−1.125) = 0.325; exp(−3.125) = 0.044</li><li>2 r₁ = 0.325/0.369 = 0.88, r₂ = 0.12</li><li>3 yes (nearer 0); GMM also says &#x27;not certain&#x27;</li><li>4 x = 2 is midway: r₁ = r₂ = 0.5</li></ul></div></div>
@@ -276,7 +276,7 @@
 <div class="disc"><h4>Discuss</h4><ol><li>Why might the first two components line up with north-south and east-west?</li><li>What are the ethical risks of being able to place a person on a map from their DNA?</li></ol></div>
 </div>
 <p class="src">Source: Novembre et al., &#x27;Genes mirror geography within Europe&#x27;, Nature 456, 2008</p>
-<div class="actions tight"><a class="btn small primary" href="module-4.html#l5-case">Present this case</a></div>
+<div class="actions tight"><a class="btn small primary" href="module-4.html#l5-case">Present this case</a><a class="btn small" href="algorithm-demos.html#case-4.5">Step-by-step algorithm demo</a></div>
 <details class="act"><summary><span class="pill gold">Pairs · 15 min</span> Activity: PCA by reasoning</summary>
 <div class="act-body"><div><h4>Task</h4><ul><li>Covariance matrix of two standardised features: [[1.0, 0.8], [0.8, 1.0]].</li><li>Its eigenvalues are <b>1.8</b> and <b>0.2</b>, with eigenvectors (0.71, 0.71) and (−0.71, 0.71).</li><li><b>1.</b> What share of variance does PC1 keep?</li><li><b>2.</b> Describe PC1 in words.</li><li><b>3.</b> Project the point (2, 1) onto PC1.</li><li><b>4.</b> Would you keep PC2? Why or why not?</li><li><b>5.</b> Why must you standardise before PCA when features are in different units?</li></ul></div>
 <div><h4>Answers</h4><ul><li>1 1.8 / 2.0 = 90%</li><li>2 &#x27;both features together&#x27;: the overall size</li><li>3 0.71·2 + 0.71·1 = 2.12</li><li>4 probably not: only 10%, maybe noise</li><li>5 otherwise the feature with the biggest units dominates the variance</li></ul></div></div>
@@ -291,7 +291,7 @@
 <div class="disc"><h4>Discuss</h4><ol><li>Define the state, actions and reward for a classroom air-conditioner agent.</li><li>Why must a human be able to override such an agent?</li></ol></div>
 </div>
 <p class="src">Source: DeepMind blog, &#x27;DeepMind AI Reduces Google Data Centre Cooling Bill by 40%&#x27;, July 2016; Google/DeepMind blog on autonomous control, August 2018</p>
-<div class="actions tight"><a class="btn small primary" href="module-5.html#l1-case">Present this case</a></div>
+<div class="actions tight"><a class="btn small primary" href="module-5.html#l1-case">Present this case</a><a class="btn small" href="algorithm-demos.html#case-5.1">Step-by-step algorithm demo</a></div>
 <details class="act"><summary><span class="pill gold">Groups of 3 · 15 min</span> Activity: Design an RL problem</summary>
 <div class="act-body"><div><h4>Task</h4><ul><li>Choose one and define <b>state, actions, reward, γ</b>, and one <b>safety rule</b>:</li><li><b>A.</b> Traffic signal at a busy Noida junction</li><li><b>B.</b> A thermostat for the lecture hall</li><li><b>C.</b> A tutor app choosing the next practice question</li><li><b>D.</b> A robot vacuum cleaner</li><li>Then compute: rewards 1, 0, 0, 5 with γ = 0.5. What is the return?</li></ul></div>
 <div><h4>Hints</h4><ul><li>A state: queue lengths; actions: which light is green; reward: −total waiting time</li><li>C state: student&#x27;s recent answers; reward: correct answers later, not now</li><li>Safety: minimum green time; temperature limits</li><li>Return: 1 + 0 + 0 + 0.125 × 5 = 1.625</li></ul></div></div>
@@ -306,7 +306,7 @@
 <div class="disc"><h4>Discuss</h4><ol><li>Why can&#x27;t a Q-table work when the state is a screen image?</li><li>Why does a game with rare rewards defeat simple exploration?</li></ol></div>
 </div>
 <p class="src">Source: Mnih et al., &#x27;Human-level control through deep reinforcement learning&#x27;, Nature 518, 2015</p>
-<div class="actions tight"><a class="btn small primary" href="module-5.html#l2-case">Present this case</a></div>
+<div class="actions tight"><a class="btn small primary" href="module-5.html#l2-case">Present this case</a><a class="btn small" href="algorithm-demos.html#case-5.2">Step-by-step algorithm demo</a></div>
 <details class="act"><summary><span class="pill gold">Pairs · 15 min</span> Activity: Update the Q-table by hand</summary>
 <div class="act-body"><div><h4>Task</h4><ul><li>States A, B, C (C is the goal). Actions: left, right. α = 0.5, γ = 0.9. All Q start at 0.</li><li><b>Step 1:</b> in B, go right, reach C, reward +10, episode ends. Update Q(B, right).</li><li><b>Step 2:</b> next episode, in A, go right, reach B, reward 0. Update Q(A, right).</li><li><b>Step 3:</b> again in A, go right to B, reward 0. Update Q(A, right) again.</li><li><b>4.</b> What is the greedy action in A now?</li><li><b>5.</b> Why does the value &#x27;flow backwards&#x27; from the goal?</li></ul></div>
 <div><h4>Answers</h4><ul><li>1 Q(B,R) = 0 + 0.5(10 − 0) = 5</li><li>2 Q(A,R) = 0 + 0.5(0 + 0.9 × 5 − 0) = 2.25</li><li>3 Q(A,R) = 2.25 + 0.5(4.5 − 2.25) = 3.375</li><li>4 right (3.375 &gt; 0)</li><li>5 each update copies discounted value from the next state</li></ul></div></div>
@@ -321,7 +321,7 @@
 <div class="disc"><h4>Discuss</h4><ol><li>Why is a forest more robust than one deep tree for noisy depth pixels?</li><li>Why generate synthetic training data instead of labelling real images by hand?</li></ol></div>
 </div>
 <p class="src">Source: Shotton et al., &#x27;Real-Time Human Pose Recognition in Parts from Single Depth Images&#x27;, CVPR 2011 (best paper)</p>
-<div class="actions tight"><a class="btn small primary" href="module-5.html#l3-case">Present this case</a></div>
+<div class="actions tight"><a class="btn small primary" href="module-5.html#l3-case">Present this case</a><a class="btn small" href="algorithm-demos.html#case-5.3">Step-by-step algorithm demo</a></div>
 <details class="act"><summary><span class="pill gold">Pairs · 12 min</span> Activity: Bootstrap and vote</summary>
 <div class="act-body"><div><h4>Task</h4><ul><li>Training set: examples 1 to 6.</li><li><b>1.</b> Bootstrap samples: {1, 1, 3, 4, 6, 6} and {2, 3, 3, 5, 5, 6}. List the out-of-bag examples for each.</li><li><b>2.</b> Three trees predict for a new loan: P(default) = 0.9, 0.4, 0.45. Hard vote (threshold 0.5) and soft vote?</li><li><b>3.</b> Do they agree? Which is more sensible?</li><li><b>4.</b> Why would bagging help little for a linear regression model?</li></ul></div>
 <div><h4>Answers</h4><ul><li>1 first: 2, 5 out-of-bag; second: 1, 4</li><li>2 hard: 1 yes, 2 no → no default</li><li>soft: mean 0.583 → default</li><li>3 no; soft uses the confidence of the first tree</li><li>4 linear models are stable (low variance): little to average out</li></ul></div></div>
@@ -336,7 +336,7 @@
 <div class="disc"><h4>Discuss</h4><ol><li>Why do weak learners need to be only slightly better than random for boosting to work?</li><li>The training faces were mostly frontal and from one population. What failures would you expect?</li></ol></div>
 </div>
 <p class="src">Source: Viola &amp; Jones, &#x27;Rapid Object Detection using a Boosted Cascade of Simple Features&#x27;, CVPR 2001</p>
-<div class="actions tight"><a class="btn small primary" href="module-5.html#l4-case">Present this case</a></div>
+<div class="actions tight"><a class="btn small primary" href="module-5.html#l4-case">Present this case</a><a class="btn small" href="algorithm-demos.html#case-5.4">Step-by-step algorithm demo</a></div>
 <details class="act"><summary><span class="pill gold">Individual · 15 min</span> Activity: One round of AdaBoost</summary>
 <div class="act-body"><div><h4>Task</h4><ul><li>Five examples with labels: x1 +, x2 +, x3 −, x4 −, x5 +. Weights start at 0.2.</li><li>A stump predicts: x1 +, x2 +, x3 −, x4 +, x5 +. (It gets x4 wrong.)</li><li><b>1.</b> Weighted error ε.</li><li><b>2.</b> Learner weight α = ½ ln((1 − ε)/ε).</li><li><b>3.</b> New weights before normalising (wrong × e^α, right × e^(−α)).</li><li><b>4.</b> Normalised weights. Which example now matters most?</li></ul></div>
 <div><h4>Answers</h4><ul><li>1 ε = 0.2</li><li>2 α = ½ ln 4 = 0.693</li><li>3 right: 0.2 × 0.5 = 0.1; x4: 0.2 × 2 = 0.4</li><li>4 sum 0.8: right 0.125 each, x4 0.5</li><li>x4 now carries half the weight</li></ul></div></div>
@@ -351,7 +351,7 @@
 <div class="disc"><h4>Discuss</h4><ol><li>Why is a false positive (good mail sent to spam) worse than a missed spam?</li><li>How would a spammer try to fool a Naive Bayes filter?</li></ol></div>
 </div>
 <p class="src">Source: Graham, &#x27;A Plan for Spam&#x27;, paulgraham.com, August 2002; Sahami et al., &#x27;A Bayesian approach to filtering junk e-mail&#x27;, AAAI Workshop 1998</p>
-<div class="actions tight"><a class="btn small primary" href="module-6.html#l1-case">Present this case</a></div>
+<div class="actions tight"><a class="btn small primary" href="module-6.html#l1-case">Present this case</a><a class="btn small" href="algorithm-demos.html#case-6.1">Step-by-step algorithm demo</a></div>
 <details class="act"><summary><span class="pill gold">Pairs · 15 min</span> Activity: Classify a message with Naive Bayes</summary>
 <div class="act-body"><div><h4>Task</h4><ul><li>Training: 40 spam and 60 ham messages.</li><li class="code-li"><code class="ln-code">word     spam(40)  ham(60)</code><br><code class="ln-code">&#x27;free&#x27;      20        3</code><br><code class="ln-code">&#x27;meet&#x27;       2       24</code><br><code class="ln-code">&#x27;offer&#x27;     16        6</code></li><li>New message contains <b>free</b> and <b>offer</b>, not meet. Use Bernoulli NB (present/absent), no smoothing.</li><li><b>1.</b> Priors P(spam), P(ham).</li><li><b>2.</b> P(free | spam), P(offer | spam), P(not meet | spam); same for ham.</li><li><b>3.</b> Unnormalised scores and the posterior P(spam | message).</li></ul></div>
 <div><h4>Answers</h4><ul><li>1 0.4 and 0.6</li><li>2 spam: 0.5, 0.4, 0.95</li><li>ham: 0.05, 0.1, 0.6</li><li>3 spam: 0.4 × 0.5 × 0.4 × 0.95 = 0.076</li><li>ham: 0.6 × 0.05 × 0.1 × 0.6 = 0.0018</li><li>P(spam | msg) = 0.076 / 0.0778 ≈ 0.98</li></ul></div></div>
@@ -366,7 +366,7 @@
 <div class="disc"><h4>Discuss</h4><ol><li>Draw three nodes for &#x27;user is writing a letter&#x27;. What evidence would you observe?</li><li>Which costs did Clippy underweight when deciding to pop up?</li></ol></div>
 </div>
 <p class="src">Source: Horvitz et al., &#x27;The Lumière Project: Bayesian User Modeling for Inferring the Goals and Needs of Software Users&#x27;, UAI 1998</p>
-<div class="actions tight"><a class="btn small primary" href="module-6.html#l2-case">Present this case</a></div>
+<div class="actions tight"><a class="btn small primary" href="module-6.html#l2-case">Present this case</a><a class="btn small" href="algorithm-demos.html#case-6.2">Step-by-step algorithm demo</a></div>
 <details class="act"><summary><span class="pill gold">Groups of 3 · 15 min</span> Activity: Network and likelihood by hand</summary>
 <div class="act-body"><div><h4>Task</h4><ul><li>Use the sprinkler network CPTs on the slide.</li><li><b>1.</b> P(C = T, S = F, R = T, W = T) by the chain rule.</li><li><b>2.</b> Draw Naive Bayes for spam with three word features as a Bayesian network.</li><li><b>3.</b> A die shows six 3 times in 20 rolls. MLE of P(six)?</li><li><b>4.</b> Heights 160, 170, 180 cm. MLE of μ and σ².</li><li><b>5.</b> Why might the MLE in Q3 be a poor estimate?</li></ul></div>
 <div><h4>Answers</h4><ul><li>1 0.5 × 0.9 × 0.8 × 0.9 = 0.324</li><li>2 Spam → free, Spam → meet, Spam → offer</li><li>3 3/20 = 0.15</li><li>4 μ = 170; σ² = (100 + 0 + 100)/3 = 66.7</li><li>5 20 rolls is little data; a prior (fair die, 1/6) would help</li></ul></div></div>
@@ -381,7 +381,7 @@
 <div class="disc"><h4>Discuss</h4><ol><li>If the ranking stayed the same, was anything really wrong?</li><li>How should a Kaggle competition protect its final leaderboard?</li></ol></div>
 </div>
 <p class="src">Source: Recht, Roelofs, Schmidt &amp; Shankar, &#x27;Do ImageNet Classifiers Generalize to ImageNet?&#x27;, ICML 2019</p>
-<div class="actions tight"><a class="btn small primary" href="module-6.html#l3-case">Present this case</a></div>
+<div class="actions tight"><a class="btn small primary" href="module-6.html#l3-case">Present this case</a><a class="btn small" href="algorithm-demos.html#case-6.3">Step-by-step algorithm demo</a></div>
 <details class="act"><summary><span class="pill gold">Pairs · 15 min</span> Activity: Plan an honest evaluation</summary>
 <div class="act-body"><div><h4>Task</h4><ul><li>A team builds a loan-default model on 5,000 applications (8% default). They report: &#x27;Accuracy 93% on the test set after trying 200 settings on that test set.&#x27;</li><li><b>1.</b> List <b>three</b> problems with this report.</li><li><b>2.</b> Write the correct procedure in 5 steps.</li><li><b>3.</b> Which metric(s) should they report, and why?</li><li><b>4.</b> How many fits does a grid of 4 x 5 values with 10-fold CV need?</li></ul></div>
 <div><h4>Answers</h4><ul><li>1 tuned on the test set; accuracy with 8% positives (92% by guessing &#x27;no&#x27;); no baseline or spread</li><li>2 split test; CV + grid on train in a Pipeline; pick best; refit on all train; test once</li><li>3 recall, precision, PR-AUC or expected cost</li><li>4 4 × 5 × 10 = 200 (+ 1 refit)</li></ul></div></div>
@@ -396,7 +396,7 @@
 <div class="disc"><h4>Discuss</h4><ol><li>Why is &#x27;faster at a useless task&#x27; still scientifically important?</li><li>What would convince you that quantum ML helps a real problem?</li></ol></div>
 </div>
 <p class="src">Source: Arute et al., &#x27;Quantum supremacy using a programmable superconducting processor&#x27;, Nature 574, 2019; IBM Research blog response, October 2019</p>
-<div class="actions tight"><a class="btn small primary" href="module-7.html#l1-case">Present this case</a></div>
+<div class="actions tight"><a class="btn small primary" href="module-7.html#l1-case">Present this case</a><a class="btn small" href="algorithm-demos.html#case-7.1">Step-by-step algorithm demo</a></div>
 <details class="act"><summary><span class="pill gold">Pairs · 15 min</span> Activity: Qubits by hand</summary>
 <div class="act-body"><div><h4>Task</h4><ul><li><b>1.</b> A qubit is (0.6)|0⟩ + (0.8)|1⟩. Probability of measuring 1?</li><li><b>2.</b> Apply H to |1⟩ = (0, 1). Write the new state and the measurement probabilities.</li><li><b>3.</b> How many amplitudes describe 10 qubits? 300 qubits?</li><li><b>4.</b> True or false: a 300-qubit computer can read out 2³⁰⁰ answers at once. Explain.</li><li><b>5.</b> Why do NISQ circuits have to be short?</li></ul></div>
 <div><h4>Answers</h4><ul><li>1 0.8² = 0.64</li><li>2 (1/√2)(|0⟩ − |1⟩): 0.5 and 0.5</li><li>3 1,024; 2³⁰⁰ (more than atoms in the universe)</li><li>4 false: one measurement gives 300 bits</li><li>5 noise builds up with every gate</li></ul></div></div>
@@ -411,7 +411,7 @@
 <div class="disc"><h4>Discuss</h4><ol><li>Why is &#x27;exponential speed-up&#x27; such a strong claim?</li><li>What does this case suggest about believing headlines on quantum AI?</li></ol></div>
 </div>
 <p class="src">Source: Tang, &#x27;A quantum-inspired classical algorithm for recommendation systems&#x27;, STOC 2019; Kerenidis &amp; Prakash, ITCS 2017</p>
-<div class="actions tight"><a class="btn small primary" href="module-7.html#l2-case">Present this case</a></div>
+<div class="actions tight"><a class="btn small primary" href="module-7.html#l2-case">Present this case</a><a class="btn small" href="algorithm-demos.html#case-7.2">Step-by-step algorithm demo</a></div>
 <details class="act"><summary><span class="pill gold">Groups of 3 · 15 min</span> Activity: Debate: quantum ML in industry by 2030?</summary>
 <div class="act-body"><div><h4>Task</h4><ul><li>Motion: <b>&#x27;Quantum machine learning will be part of large-scale AI products by 2030.&#x27;</b></li><li>Half the groups argue <b>for</b>, half <b>against</b>. Use at least two facts from Module 7.</li><li>Each group: 2 arguments, 1 piece of evidence, 1 rebuttal of the other side.</li><li>Then all groups: write <b>one test</b> you would demand before believing a QML speed-up claim.</li></ul></div>
 <div><h4>Fact bank</h4><ul><li>Sycamore 2019: useless task, contested estimate</li><li>Tang 2018: classical match for a quantum claim</li><li>Havlíček 2019: quantum kernel on 2 qubits</li><li>Barren plateaus; data loading cost</li><li>Chemistry is naturally quantum</li><li>Large-scale AI today runs on GPUs/TPUs</li></ul></div></div>
