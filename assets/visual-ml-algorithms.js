@@ -60,11 +60,19 @@ add("kmeans","K-means clustering","4.2",["x","y"],[[1,1],[2,2],[1,3],[3,1],[6,6]
  out.push(frame("Iteration "+(it+1)+" · update centroids",next.map((z,j)=>"C"+(j+1)+" = mean of assigned coordinates = ("+z.map(f).join(", ")+")").join("\n"),rows,hdr,scatter(d.map((r,i)=>pt(...r,a[i])),c.map((z,j)=>[z,next[j]]),next.map((z,j)=>pt(...z,j,"C"+(j+1)))),{Iteration:it+1}));
  if(prev&&a.every((x,i)=>x===prev[i]))break;prev=a;c=next;
  }return out},"Watch each assignment and centroid movement; initialization 1 spreads centers, 2 uses adjacent rows.");
-add("hierarchical","Hierarchical clustering","4.3",["x","y"],[[1,1],[2,1],[4,3],[6,5],[7,5]],[param("linkage",1,2,1,1)],(d,p)=>{
- let groups=d.map((_,i)=>[i]),out=[],merges=[];
- while(groups.length>1){let best={v:Infinity},rows=[];for(let i=0;i<groups.length;i++)for(let j=i+1;j<groups.length;j++){let ds=groups[i].flatMap(a=>groups[j].map(b=>dist(d[a],d[b]))),v=p.linkage===1?Math.min(...ds):Math.max(...ds);rows.push([groups[i].map(x=>x+1).join(","),groups[j].map(x=>x+1).join(","),f(v)]);if(v<best.v)best={i,j,v}}
- let a=groups[best.i],b=groups[best.j];merges.push([a.map(x=>x+1).join(","),b.map(x=>x+1).join(","),f(best.v)]);groups=groups.filter((_,i)=>i!==best.i&&i!==best.j).concat([a.concat(b)]);
- out.push(frame("Merge "+merges.length,"Choose smallest cluster distance "+f(best.v)+"; merge {"+a.map(x=>x+1)+"} with {"+b.map(x=>x+1)+"}.",rows,["Cluster A","Cluster B","Linkage distance"],scatter(d.map((r,i)=>pt(...r,groups.findIndex(g=>g.includes(i)),"P"+(i+1))),[],[],{merges:merges.slice()}),{Clusters:groups.length,Height:f(best.v)}))}return out},"Agglomerative clustering, 1 = single linkage, 2 = complete linkage. Each merge recomputes distances.");
+add("hierarchical","Hierarchical clustering · dendrogram and cut","4.3",["x","y"],[[1,1],[2,1],[4,3],[6,5],[7,5]],[choice("linkage","single",[["single","Single linkage"],["complete","Complete linkage"],["average","Average linkage"]]),param("targetClusters",1,5,1,2)],(d,p)=>{
+ let groups=d.map((_,i)=>({members:[i],id:i,height:0})),out=[],merges=[],n=d.length,k=Math.min(p.targetClusters,n);
+ const name=g=>"{"+g.members.map(i=>"P"+(i+1)).join(", ")+"}";
+ const snapshot=(title,math,rows=[],headers=[],height=0,cut=false)=>out.push(frame(title,math+"\nCurrent partition: "+groups.map(name).join(" | "),rows,headers,scatter(d.map((r,i)=>pt(...r,groups.findIndex(g=>g.members.includes(i)),"P"+(i+1))),[],[],{dendrogram:{n,merges:merges.map(m=>({...m})),groups:groups.map(g=>({id:g.id,members:g.members.slice()})),cut}}),{Clusters:groups.length,"Target clusters":k,"Last merge height":f(height)}));
+ snapshot("Initialize singleton clusters","Each data point starts in its own cluster. Select a target count; merging stops at that count.",groups.map(g=>[name(g),1]),["Cluster","Size"]);
+ while(groups.length>k){let best={v:Infinity},rows=[];for(let i=0;i<groups.length;i++)for(let j=i+1;j<groups.length;j++){let ds=groups[i].members.flatMap(a=>groups[j].members.map(b=>dist(d[a],d[b]))),v=p.linkage==="single"?Math.min(...ds):p.linkage==="complete"?Math.max(...ds):mean(ds);rows.push([name(groups[i]),name(groups[j]),f(v)]);if(v<best.v)best={i,j,v}}
+ let a=groups[best.i],b=groups[best.j],id=n+merges.length;
+ snapshot("Evaluate distances · merge "+(merges.length+1),"Use "+p.linkage+" linkage across all cross-cluster point pairs. Minimum distance = "+f(best.v)+" for "+name(a)+" and "+name(b)+".",rows,["Cluster A","Cluster B","Linkage distance"],merges.at(-1)?.height||0);
+ merges.push({id,left:a.id,right:b.id,height:best.v});groups=groups.filter((_,i)=>i!==best.i&&i!==best.j).concat([{id,members:a.members.concat(b.members).sort((a,b)=>a-b),height:best.v}]);
+ snapshot("Merge "+merges.length,"Join "+name(a)+" and "+name(b)+" at distance "+f(best.v)+".",groups.map((g,i)=>[i+1,name(g),g.members.length]),["Cluster","Members","Size"],best.v)
+ }
+ snapshot("Final partition · "+k+" clusters","Stop at the requested cluster count. Agglomerative clustering reaches one cluster only if target count is 1. The dendrogram displays merges performed up to this cut.",groups.map((g,i)=>[i+1,name(g),g.members.length]),["Cluster","Members","Size"],merges.at(-1)?.height||0,true);return out
+},"Agglomerative clustering with single, complete or average linkage. Select the number of clusters to retain (default 2); inspect distances, merge steps and the partial dendrogram.");
 add("gmm","Gaussian mixture / EM","4.4",["x"],[[-2],[-1],[0],[1],[3],[4],[5],[6]],[param("mu1",-3,3,.5,0),param("mu2",2,7,.5,4)],(d,p)=>{
  let x=d.map(r=>r[0]),mu=[p.mu1,p.mu2],s=[1,1],pi=[.5,.5],out=[];
  for(let t=0;t<6;t++){let pdf=(v,j)=>Math.exp(-.5*((v-mu[j])/s[j])**2)/(Math.sqrt(2*Math.PI)*s[j]),r=x.map(v=>{let a=pi[0]*pdf(v,0),b=pi[1]*pdf(v,1),z=a+b;return z>0?[a/z,b/z]:[.5,.5]}),rows=x.map((v,i)=>[v,f(pdf(v,0)),f(pdf(v,1)),f(r[i][0]),f(r[i][1])]),vis=scatter(x.map((v,i)=>pt(v,0,r[i][0]>=.5?0:1)),mu.map((_,j)=>Array.from({length:81},(_,i)=>{let v=Math.min(...x)-2+(Math.max(...x)-Math.min(...x)+4)*i/80;return [v,pi[j]*pdf(v,j)]})),[],{xlabel:"x",ylabel:"Weighted density",three:surface3d("Gaussian likelihood surface","Observation x","Candidate mean μ","Density",[Math.min(...x)-2,Math.max(...x)+2],span3(x.concat(mu)),(u,v)=>Math.exp(-.5*((u-v)/s[0])**2)/(Math.sqrt(2*Math.PI)*s[0]),x.map(u=>({x:u,y:mu[0],z:pdf(u,0),c:0,label:"Component 1"})),null,"The density surface varies observation and candidate mean at the current component-1 standard deviation. Markers show likelihoods at its current mean.")});
@@ -138,28 +146,37 @@ function fullTree(d,p){
  const train=d.map((r,i)=>({r,i:i+1})).filter(x=>x.r[3]===0),val=d.map((r,i)=>({r,i:i+1})).filter(x=>x.r[3]===1);
  if(!train.length||!val.length)throw Error("Include training (split 0) and validation (split 1) rows.");
  const counts=a=>[a.filter(x=>x.r[2]===0).length,a.filter(x=>x.r[2]===1).length],imp=(a,kind)=>{let c=counts(a).map(v=>v/a.length);return kind==="gini"?1-sum(c.map(v=>v*v)):-sum(c.filter(v=>v>0).map(v=>v*Math.log2(v)))};
- let seq=0,out=[],root;const make=(a,depth)=>({id:++seq,a,depth,pred:counts(a)[1]>counts(a)[0]?1:0});
+ let seq=0,out=[],root;const make=(a,depth)=>({id:++seq,a,depth,done:false,pred:counts(a)[1]>counts(a)[0]?1:0});
  root=make(train,0);
- const diagram=n=>({id:n.id,label:n.left?"x"+(n.j+1)+" ≤ "+f(n.t):"Leaf: class "+n.pred,info:["n="+n.a.length+" · class 0/1: "+counts(n.a).join("/"),"Gini="+f(imp(n.a,"gini"))+" · H="+f(imp(n.a,"entropy")),"Rows: "+n.a.map(x=>x.i).join(", ")],children:n.left?[diagram(n.left),diagram(n.right)]:[],leaf:!n.left,pred:n.pred});
+ const diagram=n=>({id:n.id,label:n.left?"x"+(n.j+1)+" ≤ "+f(n.t):n.done?"Leaf: class "+n.pred:"Pending split",info:["n="+n.a.length+" · class 0/1: "+counts(n.a).join("/"),"Gini="+f(imp(n.a,"gini"))+" · H="+f(imp(n.a,"entropy")),"Rows: "+n.a.map(x=>x.i).join(", ")],children:n.left?[diagram(n.left),diagram(n.right)]:[],leaf:!n.left&&n.done,pred:n.pred});
  const predict=(n,r)=>n.left?predict(r[n.j]<=n.t?n.left:n.right,r):n.pred;
  const leaves=n=>n.left?leaves(n.left)+leaves(n.right):1;
  const error=(n,a)=>a.filter(x=>predict(n,x.r)!==x.r[2]).length/a.length;
- const snap=(title,math,rows=[],headers=[],focus=0)=>out.push(frame(title,math,rows,headers,{type:"fulltree",root:diagram(root),focus},{"Train accuracy":f(1-error(root,train)),"Validation accuracy":f(1-error(root,val)),Leaves:leaves(root)}));
+ let evaluating=false,baseline=null;
+ const pct=x=>f(100*x)+"%";
+ const lookup=(n,id)=>n.id===id?n:n.left?(lookup(n.left,id)||lookup(n.right,id)):null;
+ const evaluationMetrics=()=>({"Train accuracy":pct(1-error(root,train)),"Validation accuracy":pct(1-error(root,val)),Leaves:leaves(root)});
+ const evalRows=()=>[...train.map(x=>[x,"Train"]),...val.map(x=>[x,"Validation"])].map(([x,split])=>[x.i,split,x.r[2],predict(root,x.r),predict(root,x.r)===x.r[2]?"Correct":"Wrong"]);
+ const cm=a=>[0,1].map(actual=>[0,1].map(pred=>a.filter(x=>x.r[2]===actual&&predict(root,x.r)===pred).length));
+ const evalMath=()=>"\nConfusion matrices (rows actual 0/1; columns predicted 0/1):\nTrain: "+JSON.stringify(cm(train))+"\nValidation: "+JSON.stringify(cm(val));
+ const snap=(title,math,rows=[],headers=[],focus=0)=>{let n=lookup(root,focus)||root;out.push(frame(title,math,rows,headers,{type:"fulltree",root:diagram(root),focus},evaluating?evaluationMetrics():{"Current node":n.id,Depth:n.depth,"Training samples":n.a.length,Gini:f(imp(n.a,"gini")),Entropy:f(imp(n.a,"entropy"))}))};
+ const evaluate=(title,math)=>snap(title,math+evalMath(),evalRows(),["Row","Split","Actual","Predicted","Result"]);
  const headers=["Feature","Threshold","Left 0/1","Right 0/1","Left Gini","Right Gini","Weighted Gini","Gini decrease","Left entropy","Right entropy","Weighted H","Information gain"];
  function grow(n){let a=n.a; snap("Inspect node "+n.id,"Gini=1−Σp²="+f(imp(a,"gini"))+"; entropy=−Σp log₂p="+f(imp(a,"entropy"))+". Rows: "+a.map(x=>x.i).join(", "),[],[],n.id);
- if(n.depth>=p.maxDepth||a.length<p.minSamples||counts(a).includes(0)){snap("Stop at node "+n.id,"Pure node or pre-pruning limit reached; majority class "+n.pred,[],[],n.id);return}
+ if(n.depth>=p.maxDepth||a.length<p.minSamples||counts(a).includes(0)){n.done=true;snap("Stop at node "+n.id,"Pure node or pre-pruning limit reached; majority class "+n.pred,[],[],n.id);return}
  let c=[];for(let j=0;j<2;j++){let v=[...new Set(a.map(x=>x.r[j]))].sort((a,b)=>a-b);for(let i=1;i<v.length;i++){let t=(v[i-1]+v[i])/2,L=a.filter(x=>x.r[j]<=t),R=a.filter(x=>x.r[j]>t),wg=(L.length*imp(L,"gini")+R.length*imp(R,"gini"))/a.length,wh=(L.length*imp(L,"entropy")+R.length*imp(R,"entropy"))/a.length,g=imp(a,"gini")-wg,h=imp(a,"entropy")-wh;c.push({j,t,L,R,g,h,row:["x"+(j+1),f(t),counts(L).join("/"),counts(R).join("/"),f(imp(L,"gini")),f(imp(R,"gini")),f(wg),f(g),f(imp(L,"entropy")),f(imp(R,"entropy")),f(wh),f(h)]})}}
  let key=p.criterion==="gini"?"g":"h";c.sort((a,b)=>b[key]-a[key]);snap("Evaluate all splits at node "+n.id,"Compare both criteria. Selected criterion: "+p.criterion+". Candidates sorted by selected gain.",c.map(x=>x.row),headers,n.id);
- let best=c[0];if(!best||best[key]<=Math.max(1e-12,p.minGain)){snap("No beneficial split","Stop and predict majority class "+n.pred,[],[],n.id);return}
+ let best=c[0];if(!best||best[key]<=Math.max(1e-12,p.minGain)){n.done=true;snap("No beneficial split","Stop and predict majority class "+n.pred,[],[],n.id);return}
  n.j=best.j;n.t=best.t;n.left=make(best.L,n.depth+1);n.right=make(best.R,n.depth+1);
  snap("Split node "+n.id,"Best split x"+(n.j+1)+" ≤ "+f(n.t)+"; gain="+f(best[key])+". Left branch ≤, right branch >.",[best.row],headers,n.id);grow(n.left);grow(n.right)
  }
- grow(root);snap("Complete grown tree","Training rows alone determine splits. Validation rows are held out.");
+ grow(root);snap("Complete grown tree","Training rows alone determine splits. Validation rows are held out. Next: evaluate the completed model.");evaluating=true;baseline={train:1-error(root,train),val:1-error(root,val),leaves:leaves(root)};evaluate("Evaluate completed tree","Route each training and validation observation through the completed tree. Accuracy = correct predictions / total observations.");
  if(p.pruning==="none")return out;
  while(root.left){let candidates=[];function visit(n){if(!n.left)return;let k=leaves(n),sub=n.a.filter(x=>predict(n,x.r)!==x.r[2]).length/train.length,leaf=n.a.filter(x=>x.r[2]!==n.pred).length/train.length;candidates.push({n,k,alpha:(leaf-sub)/(k-1)});visit(n.left);visit(n.right)}visit(root);candidates.sort((a,b)=>a.alpha-b.alpha);let best=candidates[0];snap("Evaluate weakest links","Effective α = (leaf training error − subtree training error)/(subtree leaves−1), using global training count.",candidates.map(x=>[x.n.id,x.k,f(x.alpha)]),["Node","Subtree leaves","Effective α"],best.n.id);
  if(best.alpha>p.ccpAlpha+1e-12){snap("Pruning complete","Next effective α exceeds selected cost-complexity α="+p.ccpAlpha);break}
- let before=error(root,val),n=best.n;delete n.left;delete n.right;snap("Prune subtree at node "+n.id,"Replace with majority leaf. Validation error before="+f(before)+", after="+f(error(root,val))+". Training misclassification risk + α × leaf count is the teaching cost-complexity objective.",[],[],n.id)
- }return out
+ let before=error(root,val),n=best.n;delete n.left;delete n.right;n.done=true;snap("Prune subtree at node "+n.id,"Replace with majority leaf. Validation error before="+f(before)+", after="+f(error(root,val))+". Training misclassification risk + α × leaf count is the teaching cost-complexity objective.",[],[],n.id)
+ }
+ evaluate("Final evaluation after pruning","Compare with the original grown tree: training accuracy "+pct(baseline.train)+" → "+pct(1-error(root,train))+"; validation accuracy "+pct(baseline.val)+" → "+pct(1-error(root,val))+"; leaves "+baseline.leaves+" → "+leaves(root)+".");return out
 }
 const tr=labs.find(l=>l.id==="tree");Object.assign(tr,{title:"Decision tree · build and prune",columns:["x1","x2","class","split (0 train,1 val)"],data:[[1,1,0,0],[2,1,0,0],[2,3,1,0],[3,2,0,0],[4,4,1,0],[5,3,1,0],[4,1,1,0],[1,4,0,0],[3,4,1,0],[5,1,0,0],[2,2,0,1],[4,3,1,1],[5,2,1,1],[1,3,0,1]],params:[choice("criterion","gini",[["gini","Gini index"],["entropy","Entropy / information gain"]]),param("maxDepth",1,8,1,8),param("minSamples",2,10,1,2),param("minGain",0,.5,.01,0),choice("pruning","cost",[["none","No post-pruning"],["cost","Cost-complexity pruning"]]),param("ccpAlpha",0,.5,.01,.08)],run:fullTree,description:"Recursive binary tree, both impurity criteria at each node, depth/sample/gain pre-pruning, weakest-link post-pruning using misclassification risk. Validation rows never choose splits."});
 function fitting(d,p){let train=d.filter(r=>r[2]===0),test=d.filter(r=>r[2]===1);if(train.length<2||!test.length)throw Error("Need training and validation rows.");let scale=Math.max(1,...d.map(r=>Math.abs(r[0]))),lo=Math.min(...d.map(r=>r[0])),hi=Math.max(...d.map(r=>r[0])),out=[],errors=[];
