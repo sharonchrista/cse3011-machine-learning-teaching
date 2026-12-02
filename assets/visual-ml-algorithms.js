@@ -145,10 +145,10 @@ function fullTree(d,p){
  const leaves=n=>n.left?leaves(n.left)+leaves(n.right):1;
  const error=(n,a)=>a.filter(x=>predict(n,x.r)!==x.r[2]).length/a.length;
  const snap=(title,math,rows=[],headers=[],focus=0)=>out.push(frame(title,math,rows,headers,{type:"fulltree",root:diagram(root),focus},{"Train accuracy":f(1-error(root,train)),"Validation accuracy":f(1-error(root,val)),Leaves:leaves(root)}));
- const headers=["Feature","Threshold","Left 0/1","Right 0/1","Weighted Gini","Gini decrease","Weighted H","Information gain"];
+ const headers=["Feature","Threshold","Left 0/1","Right 0/1","Left Gini","Right Gini","Weighted Gini","Gini decrease","Left entropy","Right entropy","Weighted H","Information gain"];
  function grow(n){let a=n.a; snap("Inspect node "+n.id,"Gini=1−Σp²="+f(imp(a,"gini"))+"; entropy=−Σp log₂p="+f(imp(a,"entropy"))+". Rows: "+a.map(x=>x.i).join(", "),[],[],n.id);
  if(n.depth>=p.maxDepth||a.length<p.minSamples||counts(a).includes(0)){snap("Stop at node "+n.id,"Pure node or pre-pruning limit reached; majority class "+n.pred,[],[],n.id);return}
- let c=[];for(let j=0;j<2;j++){let v=[...new Set(a.map(x=>x.r[j]))].sort((a,b)=>a-b);for(let i=1;i<v.length;i++){let t=(v[i-1]+v[i])/2,L=a.filter(x=>x.r[j]<=t),R=a.filter(x=>x.r[j]>t),wg=(L.length*imp(L,"gini")+R.length*imp(R,"gini"))/a.length,wh=(L.length*imp(L,"entropy")+R.length*imp(R,"entropy"))/a.length,g=imp(a,"gini")-wg,h=imp(a,"entropy")-wh;c.push({j,t,L,R,g,h,row:["x"+(j+1),f(t),counts(L).join("/"),counts(R).join("/"),f(wg),f(g),f(wh),f(h)]})}}
+ let c=[];for(let j=0;j<2;j++){let v=[...new Set(a.map(x=>x.r[j]))].sort((a,b)=>a-b);for(let i=1;i<v.length;i++){let t=(v[i-1]+v[i])/2,L=a.filter(x=>x.r[j]<=t),R=a.filter(x=>x.r[j]>t),wg=(L.length*imp(L,"gini")+R.length*imp(R,"gini"))/a.length,wh=(L.length*imp(L,"entropy")+R.length*imp(R,"entropy"))/a.length,g=imp(a,"gini")-wg,h=imp(a,"entropy")-wh;c.push({j,t,L,R,g,h,row:["x"+(j+1),f(t),counts(L).join("/"),counts(R).join("/"),f(imp(L,"gini")),f(imp(R,"gini")),f(wg),f(g),f(imp(L,"entropy")),f(imp(R,"entropy")),f(wh),f(h)]})}}
  let key=p.criterion==="gini"?"g":"h";c.sort((a,b)=>b[key]-a[key]);snap("Evaluate all splits at node "+n.id,"Compare both criteria. Selected criterion: "+p.criterion+". Candidates sorted by selected gain.",c.map(x=>x.row),headers,n.id);
  let best=c[0];if(!best||best[key]<=Math.max(1e-12,p.minGain)){snap("No beneficial split","Stop and predict majority class "+n.pred,[],[],n.id);return}
  n.j=best.j;n.t=best.t;n.left=make(best.L,n.depth+1);n.right=make(best.R,n.depth+1);
